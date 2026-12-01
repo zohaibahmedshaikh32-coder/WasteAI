@@ -33,8 +33,11 @@ pip install -r requirements.txt
 You must download the dataset from Kaggle and place the 6 class folders inside data/raw/dataset/.
 Download Link
 
-4. Train the Models (Optional):
- If the models/ folder is empty, run the notebooks in the notebooks/ folder to train the models, or download the pre-  trained .keras files (link provided separately).
+4. **Download Pre-trained Models:**
+   Download the `.keras` files from our GitHub Releases page:
+   **[Download Models Here](https://github.com/YOUR_USERNAME/WasteAI/releases)**
+   
+   Place the downloaded `.keras` files directly inside the `models/` folder.
 
 5. Run the Streamlit App:
 
