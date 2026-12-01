@@ -1,0 +1,14 @@
+# Ignore the dataset (too large for GitHub)
+data/raw/
+data/processed/
+
+# Ignore the trained models (users should train them or download them separately)
+models/*.keras
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Ignore Jupyter Notebooks output
+*.pkl

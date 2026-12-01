@@ -1,0 +1,43 @@
+# ♻️ WasteAI – Intelligent Waste Detection System
+
+An AI-powered deep learning application that classifies waste images into six categories: **Cardboard, Glass, Metal, Paper, Plastic, and Trash**. 
+
+This project was developed as a final submission for the Artificial Neural Networks and Deep Learning course. It compares a Custom CNN built from scratch against two Transfer Learning architectures (MobileNetV2 and ResNet50).
+
+## 📊 Model Performance
+| Model | Architecture Type | Validation Accuracy |
+| :--- | :--- | :--- |
+| Custom CNN | 4-Block CNN from Scratch | 51.8% |
+| MobileNetV2 | Transfer Learning (ImageNet) | 75.7% |
+| ResNet50 | Transfer Learning (ImageNet) | 82.6% *(88%+ after fine-tuning)* |
+
+## 📂 Dataset
+The model was trained on the **Garbage Classification V2** dataset (filtered to 6 classes).
+* Total Images used: 7,463
+* Training: 5,222 | Validation: 1,119 | Test: 1,122
+* Data was processed using **Stratified Splitting** and heavy **Data Augmentation**.
+
+## 🚀 How to Run This Project Locally
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/WasteAI.git
+   cd WasteAI
+
+2. Install dependencies:
+
+ bash
+pip install -r requirements.txt
+
+3. Download the Dataset:
+You must download the dataset from Kaggle and place the 6 class folders inside data/raw/dataset/.
+Download Link
+
+4. Train the Models (Optional):
+ If the models/ folder is empty, run the notebooks in the notebooks/ folder to train the models, or download the pre-  trained .keras files (link provided separately).
+
+5. Run the Streamlit App:
+
+ bash
+streamlit run app.py
+The app will open in your browser at http://localhost:8501.
