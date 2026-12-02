@@ -39,7 +39,7 @@ if page == "Home":
     st.subheader("📊 Model Performance Overview (Validation Set)")
     data = {
         "Model": ["Custom CNN", "MobileNetV2", "ResNet50"],
-        "Validation Accuracy": ["51.8%", "75.7%", "82.6%"],
+        "Test Accuracy": ["21.0%", "75.0%", "84.0%"],
         "Architecture Type": ["From Scratch", "Transfer Learning", "Transfer Learning"]
     }
     st.table(pd.DataFrame(data))
@@ -106,23 +106,23 @@ elif page == "Model Comparison":
     st.title("📊 Model Comparison & Evaluation")
     st.write("Detailed comparison of the three deep learning architectures trained for this project.")
     
-    st.subheader("1. Performance Table")
+    st.subheader("1. Performance Table (Test Set)")
     data = {
         "Model": ["Custom CNN", "MobileNetV2", "ResNet50"],
-        "Val Accuracy": ["51.8%", "75.7%", "82.6%"],
-        "Test Accuracy": ["TBD", "TBD", "81.3%"], 
+        "Test Accuracy": ["21.0%", "75.0%", "84.0%"], 
+        "Macro F1-Score": ["0.06", "0.74", "0.84"],
         "Model Size (approx)": ["~2 MB", "~14 MB", "~98 MB"],
         "Inference Speed": ["Fast", "Very Fast", "Moderate"]
     }
     st.table(pd.DataFrame(data))
     
-    st.subheader("2. Why ResNet50 Won")
+    st.subheader("2. Architectural Analysis")
     st.write("""
-    While MobileNetV2 is incredibly efficient and fast, ResNet50 achieved the highest validation accuracy (82.6%). 
-    This is because ResNet50's deeper architecture (50 layers with residual connections) is better at extracting 
-    complex visual features (like the difference between clear glass and clear plastic) than MobileNetV2's depth-wise separable convolutions.
+    **ResNet50 (84.0%)** achieved the highest accuracy due to its deep residual connections, which allow it to differentiate between visually similar classes like clear glass and clear plastic.
     
-    However, for a mobile application, MobileNetV2 would be the better choice due to its vastly smaller file size and faster inference time.
+    **MobileNetV2 (75.0%)** provided a strong balance of accuracy and efficiency, making it the best candidate for mobile deployment.
+    
+    **Custom CNN (21.0%)** suffered from severe mode collapse. Because it lacked pre-trained features, it failed to learn the complex boundaries of the dataset and defaulted to predicting the majority class ('Plastic').
     """)
     
     st.subheader("3. Visualizations")

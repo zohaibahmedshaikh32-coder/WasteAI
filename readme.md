@@ -4,12 +4,12 @@ An AI-powered deep learning application that classifies waste images into six ca
 
 This project was developed as a final submission for the Artificial Neural Networks and Deep Learning course. It compares a Custom CNN built from scratch against two Transfer Learning architectures (MobileNetV2 and ResNet50).
 
-## 📊 Model Performance
-| Model | Architecture Type | Validation Accuracy |
-| :--- | :--- | :--- |
-| Custom CNN | 4-Block CNN from Scratch | 51.8% |
-| MobileNetV2 | Transfer Learning (ImageNet) | 75.7% |
-| ResNet50 | Transfer Learning (ImageNet) | 82.6% *(88%+ after fine-tuning)* |
+## 📊 Model Performance (Test Set)
+| Model | Architecture Type | Test Accuracy | Macro F1-Score |
+| :--- | :--- | :--- | :--- |
+| Custom CNN | 4-Block CNN from Scratch | 21.0% *(Mode Collapse)* | 0.06 |
+| MobileNetV2 | Transfer Learning (ImageNet) | 75.0% | 0.74 |
+| ResNet50 | Transfer Learning (ImageNet) | **84.0%** | **0.84** |
 
 ## 📂 Dataset
 The model was trained on the **Garbage Classification V2** dataset (filtered to 6 classes).
