@@ -11,6 +11,17 @@ This project was developed as a final submission for the Artificial Neural Netwo
 | MobileNetV2 | Transfer Learning (ImageNet) | 75.0% | 0.74 |
 | ResNet50 | Transfer Learning (ImageNet) | **84.0%** | **0.84** |
 
+## 📈 Per-Class Performance (F1-Score)
+| Class | Custom CNN | MobileNetV2 | ResNet50 |
+| :--- | :--- | :--- | :--- |
+| Cardboard | 0.00 | 0.77 | **0.89** |
+| Glass | 0.00 | 0.72 | **0.81** |
+| Metal | 0.00 | 0.79 | **0.88** |
+| Paper | 0.00 | 0.79 | **0.88** |
+| Plastic | 0.35 | 0.75 | **0.81** |
+| Trash | 0.00 | 0.64 | **0.75** |
+
+*ResNet50 achieved the highest F1-score across every single class.*
 ## 📂 Dataset
 The model was trained on the **Garbage Classification V2** dataset (filtered to 6 classes).
 * Total Images used: 7,463

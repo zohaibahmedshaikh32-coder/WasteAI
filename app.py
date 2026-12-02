@@ -36,10 +36,11 @@ if page == "Home":
     st.info("👈 Use the sidebar to navigate to the Waste Detection tab to upload an image and make a prediction.")
     
     st.markdown("---")
-    st.subheader("📊 Model Performance Overview (Validation Set)")
+    st.subheader("📊 Model Performance Overview (Test Set)")
     data = {
         "Model": ["Custom CNN", "MobileNetV2", "ResNet50"],
         "Test Accuracy": ["21.0%", "75.0%", "84.0%"],
+        "Macro F1-Score": ["0.06", "0.74", "0.84"],
         "Architecture Type": ["From Scratch", "Transfer Learning", "Transfer Learning"]
     }
     st.table(pd.DataFrame(data))
@@ -124,10 +125,24 @@ elif page == "Model Comparison":
     
     **Custom CNN (21.0%)** suffered from severe mode collapse. Because it lacked pre-trained features, it failed to learn the complex boundaries of the dataset and defaulted to predicting the majority class ('Plastic').
     """)
+
+    st.subheader("3. Per-Class F1-Score Analysis")
+    f1_data = {
+        "Class": ["Cardboard", "Glass", "Metal", "Paper", "Plastic", "Trash"],
+        "Custom CNN": [0.00, 0.00, 0.00, 0.00, 0.35, 0.00],
+        "MobileNetV2": [0.77, 0.72, 0.79, 0.79, 0.75, 0.64],
+        "ResNet50": [0.89, 0.81, 0.88, 0.88, 0.81, 0.75]
+    }
+    st.table(pd.DataFrame(f1_data))
     
-    st.subheader("3. Visualizations")
-    st.write("*(If you downloaded the images from Colab to reports/figures, they will show here)*")
+    st.info("""
+    **Key Insight:** The Custom CNN completely failed to classify 5 out of 6 classes (Mode Collapse). 
+    ResNet50 maintained an F1-score above 0.75 for all categories, proving its robust feature extraction 
+    capabilities even on visually similar classes like Glass and Plastic.
+    """)
+
+    # Keep this at the bottom
+    st.subheader("4. Visualizations")
     if os.path.exists("reports/figures/confusion_matrix_resnet.png"):
         st.image("reports/figures/confusion_matrix_resnet.png", caption="ResNet50 Confusion Matrix")
-    else:
-        st.info("Download confusion_matrix_resnet.png from Colab and place it in reports/figures/ to view it here.")
+    
